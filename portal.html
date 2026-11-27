@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UC Partner Onboarding Operations Manual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============ CSS DESIGN TOKENS ============ */
+    :root {
+      /* Paper & Ink */
+      --paper: #FDFBF7;
+      --paper-alt: #F5F0E8;
+      --ink: #14142B;
+      --ink-muted: #5A5A6E;
+      --ink-light: #8A8A9E;
+
+      /* UC Brand - deep red system */
+      --uc-red: #C41E3A;
+      --uc-red-dark: #8B1528;
+      --uc-red-light: rgba(196, 30, 58, 0.10);
+      --uc-red-glow: rgba(196, 30, 58, 0.30);
+
+      /* Process & State colors */
+      --process-blue: #0066CC;
+      --success-green: #2D7D32;
+      --warning-amber: #E65100;
+      --info-gray: #5C5C6C;
+
+      /* States */
+      --state-pending: #CBD5E1;
+      --state-active: #0066CC;
+      --state-complete: #2D7D32;
+      --state-blocked: #C41E3A;
+
+      /* UI Surface */
+      --surface: #FFFFFF;
+      --surface-muted: #F4EFE4;
+      --border: #E5DFD6;
+      --border-strong: #D4C9BB;
+      --shadow-sm: 0 1px 2px rgba(20,20,43,0.04);
+      --shadow-md: 0 4px 12px rgba(20,20,43,0.06);
+      --shadow-lg: 0 12px 40px rgba(20,20,43,0.10);
+      --shadow-glow: 0 0 30px rgba(196,30,58,0.12);
+
+      /* Motion */
+      --transition-fast: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Typography scale */
+      --text-xs: 0.6875rem;
+      --text-sm: 0.8125rem;
+      --text-base: 0.9375rem;
+      --text-lg: 1.125rem;
+      --text-xl: 1.375rem;
+      --text-2xl: 1.75rem;
+      --text-3xl: 2.375rem;
+      --text-4xl: 3.25rem;
+      --text-5xl: 4.25rem;
+
+      /* Leading & tracking */
+      --leading-tight: 1.1;
+      --leading-snug: 1.35;
+      --leading-normal: 1.6;
+      --tracking-tight: -0.02em;
+      --tracking-normal: 0;
+      --tracking-wide: 0.04em;
+
+      /* Spacing */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-8: 48px;
+      --space-10: 64px;
+      --space-12: 96px;
+    }
+
+    /* Accessibility adjustments */
+    @media (prefers-reduced-motion: reduce) {
+      :root {
+        --transition-fast: 0ms;
+        --transition-base: 0ms;
+        --transition-slow: 0ms;
+      }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      :root { --paper: #FFFFFF; --surface-muted: #F5F5F5; }
+    }
+    @media (prefers-contrast: more) {
+      :root { --ink: #000000; --border: #999999; --uc-red: #8B0000; }
+    }
+
+    /* ============ RESET & BASE ============ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    @media (max-width: 768px) { html { font-size: 14px; } }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: var(--text-base);
+      line-height: var(--leading-normal);
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      line-height: var(--leading-tight);
+      color: var(--ink);
+    }
+
+    p { margin-bottom: var(--space-3); }
+
+    a { color: var(--uc-red); text-decoration: none; }
+    a:hover { color: var(--uc-red-dark); }
+
+    img { max-width: 100%; display: block; }
+
+    /* ============ UTILITIES ============ */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-4); }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+    .display { font-family: 'Fraunces', Georgia, serif; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .font-mono { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+    .font-display { font-family: 'Fraunces', Georgia, serif; }
+    .font-body { font-family: 'Inter', system-ui, sans-serif; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
+    }
+
+    /* ============ HEADER / HERO ============ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(253,251,247,0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-3) var(--space-4);
+      gap: var(--space-4);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--uc-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--paper);
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .brand-text {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 900;
+      font-size: var(--text-xl);
+      letter-spacing: var(--tracking-tight);
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      font-family: 'Inter', system-ui, sans-serif;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+    }
+
+    nav.topbar ul {
+      display: none; /* hidden on mobile, shown desktop */
+      list-style: none;
+      display: flex;
+      gap: var(--space-4);
+      align-items: center;
+    }
+
+    nav.topbar a {
+      font: var(--text-sm) var(--font-ui);
+      color: var(--ink-muted);
+      transition: color var(--transition-fast);
+    }
+    nav.topbar a:hover { color: var(--uc-red); }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: auto;
+      width: 1px; height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus {
+      left: 0; top: 0; width: auto; height: auto;
+      background: var(--uc-red); color: var(--paper);
+      padding: var(--space-2) var(--space-3); z-index: 10000;
+      font: var(--text-sm) var(--font-ui);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: var(--space-10) var(--space-4) var(--space-12);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--uc-red-light) 0%, transparent 60%);
+      z-index: 0;
+      pointer-events: none;
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font: var(--text-xs) var(--font-mono);
+      color: var(--uc-red);
+      letter-spacing: var(--tracking-wide);
+      margin-bottom: var(--space-4);
+      text-transform: uppercase;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--uc-red);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 5vw, var(--text-5xl));
+      line-height: 1.05;
+      margin-bottom: var(--space-4);
+      letter-spacing: var(--tracking-tight);
+    }
+
+    .hero-lede {
+      font-size: var(--text-lg);
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: var(--space-6);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: var(--space-5);
+      margin-top: var(--space-6);
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--border);
+    }
+
+    .stat {
+      min-width: 130px;
+    }
+
+    .stat-value {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: var(--text-3xl);
+      font-weight: 900;
+      color: var(--uc-red);
+      letter-spacing: var(--tracking-tight);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font: var(--text-xs) var(--font-body);
+      color: var(--ink-muted);
+      margin-top: var(--space-1);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ============ PROCESS SPINE ============ */
+    .spine-section {
+      padding: var(--space-4) var(--space-4) var(--space-10);
+      position: relative;
+    }
+
+    .spine-section h2 {
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--uc-red);
+      margin-bottom: var(--space-3);
+    }
+
+    .spine-track {
+      position: relative;
+      padding: var(--space-4) 0;
+    }
+
+    .spine-track::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      z-index: 1;
+      transform: translateY(-50%);
+    }
+
+    .spine-node {
+      position: relative;
+      z-index: 2;
+      margin-bottom: var(--space-10);
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+    }
+
+    .spine-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 3px solid var(--border);
+      position: relative;
+      z-index: 2;
+      transition: all var(--transition-base);
+    }
+
+    .spine-node.active .spine-dot {
+      background: var(--uc-red);
+      border-color: var(--uc-red);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .spine-node.completed .spine-dot {
+      background: var(--success-green);
+      border-color: var(--success-green);
+    }
+
+    .spine-content {
+      flex: 1;
+    }
+
+    .spine-label {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      font-weight: 700;
+      display: block;
+      margin-bottom: var(--space-1);
+    }
+
+    .spine-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: var(--text-lg);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .spine-arrow {
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 12px;
+      height: 12px;
+      background: var(--uc-red);
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+    }
+    .spine-node.active .spine-arrow { opacity: 1; }
+
+    /* ============ CHAPTERS ============ */
+    main { padding-bottom: var(--space-10); }
+
+    .chapter {
+      scroll-margin-top: 120px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: var(--space-6);
+      margin-bottom: var(--space-8);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chapter-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 6px; height: 100%;
+      background: var(--uc-red);
+    }
+
+    .chapter-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-bottom: var(--space-5);
+    }
+
+    .chapter-number {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 900;
+      font-size: var(--text-4xl);
+      color: var(--border-strong);
+      line-height: 1;
+    }
+
+    .chapter-title {
+      flex: 1;
+    }
+
+    .chapter-title h2 {
+      font-size: var(--text-3xl);
+      margin-bottom: var(--space-1);
+      letter-spacing: var(--tracking-tight);
+    }
+
+    .chapter-purpose {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .gate-card {
+      background: var(--uc-red-light);
+      border-radius: 12px;
+      padding: var(--space-5);
+      margin-bottom: var(--space-6);
+      border: 1px solid rgba(196,30,58,0.2);
+    }
+
+    .gate-head {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+    }
+
+    .gate-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--uc-red);
+      color: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+    }
+
+    .gate-body h3 {
+      font-size: var(--text-xl);
+      color: var(--uc-red-dark);
+      margin-bottom: var(--space-2);
+    }
+
+    .gate-body p {
+      color: var(--ink);
+      font-size: var(--text-base);
+      line-height: 1.55;
+      margin-bottom: var(--space-2);
+    }
+
+    .gate-body p:last-child { margin-bottom: 0; }
+
+    /* Channel cards */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+
+    .channel-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: var(--space-4);
+      transition: all var(--transition-base);
+    }
+
+    .channel-card:hover {
+      border-color: var(--uc-red);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .channel-chip {
+      display: inline-block;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: var(--text-xs);
+      font-weight: 700;
+      color: var(--uc-red);
+      margin-bottom: var(--space-2);
+    }
+
+    .channel-card h4 {
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-2);
+    }
+
+    .channel-card p {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      margin-bottom: 0;
+    }
+
+    /* Threshold tables */
+    .thresholds-table {
+      margin-top: var(--space-5);
+    }
+
+    .thresholds-table table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .thresholds-table th {
+      background: var(--uc-red-light);
+      color: var(--uc-red-dark);
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      text-align: left;
+      padding: var(--space-3) var(--space-4);
+      border-bottom: 1px solid var(--border);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .thresholds-table td {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: var(--text-sm);
+      padding: var(--space-3) var(--space-4);
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .thresholds-table tr:last-child td { border-bottom: none; }
+    .thresholds-table tr:hover td { background: var(--surface-muted); }
+
+    .thresholds-table td.col-mono {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-weight: 700;
+      color: var(--uc-red);
+    }
+
+    /* Sections within chapters */
+    .chapter-section {
+      margin-top: var(--space-8);
+    }
+
+    .chapter-section h3 {
+      font-size: var(--text-xl);
+      margin-bottom: var(--space-3);
+      color: var(--uc-red-dark);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .chapter-section h3::before {
+      content: '';
+      width: 4px; height: 24px;
+      background: var(--process-blue);
+      border-radius: 2px;
+    }
+
+    .chapter-section p {
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* Detail grid */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-4);
+    }
+
+    .detail-item {
+      background: var(--surface-muted);
+      border-radius: 10px;
+      padding: var(--space-4);
+      border: 1px solid var(--border);
+    }
+
+    .detail-label {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-2);
+      display: block;
+    }
+
+    .detail-value {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    /* FAQ */
+    .faq-list {
+      margin-top: var(--space-6);
+      border-top: 1px solid var(--border);
+      padding-top: var(--space-5);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: var(--space-3) 0;
+    }
+
+    .faq-item:last-child { border-bottom: none; }
+
+    .faq-question {
+      font-weight: 600;
+      color: var(--uc-red-dark);
+      cursor: pointer;
+      font-size: var(--text-base);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-answer {
+      margin-top: var(--space-2);
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      line-height: 1.6;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--transition-slow), padding var(--transition-slow);
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+      padding-top: var(--space-2);
+    }
+
+    .faq-toggle {
+      width: 20px; height: 20px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition-base);
+    }
+    .faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+    /* ============ QUICK REFERENCE ============ */
+    .quick-reference {
+      position: sticky;
+      top: 100px;
+      align-self: start;
+      width: 300px;
+      flex-shrink: 0;
+    }
+
+    .quick-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: var(--space-5);
+      box-shadow: var(--shadow-md);
+      margin-bottom: var(--space-4);
+    }
+
+    .quick-card h4 {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: var(--text-sm);
+      color: var(--uc-red);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-3);
+    }
+
+    .quick-term {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
+    }
+
+    .quick-term-name {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: var(--text-xs);
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .quick-term-desc {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      flex: 1;
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: var(--space-8) var(--space-4);
+      margin-top: var(--space-10);
+      color: var(--ink-muted);
+      font-size: var(--text-xs);
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-6);
+      margin-bottom: var(--space-6);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: var(--space-6);
+    }
+
+    .footer-col h5 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: var(--text-lg);
+      color: var(--ink);
+      margin-bottom: var(--space-3);
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: var(--space-2); }
+    .footer-col a { color: var(--ink-muted); font-size: var(--text-sm); }
+    .footer-col a:hover { color: var(--uc-red); }
+
+    .footer-copy { font-size: var(--text-xs); color: var(--ink-light); text-align: center; }
+
+    /* ============ SEARCH ============ */
+    .search-bar {
+      position: relative;
+      max-width: 400px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: var(--space-2) var(--space-3) var(--space-2) 40px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-muted);
+      font: var(--text-sm) var(--font-body);
+      transition: all var(--transition-fast);
+    }
+
+    .search-bar input:focus {
+      outline: none;
+      border-color: var(--uc-red);
+      box-shadow: 0 0 0 3px var(--uc-red-light);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-light);
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (min-width: 1024px) {
+      .layout-grid {
+        display: grid;
+        grid-template-columns: 300px 1fr 300px;
+        gap: var(--space-8);
+      }
+      .topbar nav ul { display: flex; }
+      .mobile-nav-toggle { display: none; }
+    }
+
+    @media (max-width: 1023px) {
+      .layout-grid { display: block; }
+      .quick-reference { position: static; width: 100%; margin-top: var(--space-8); }
+      .topbar nav ul { display: none; }
+      .mobile-nav-toggle { display: flex; align-items: center; gap: var(--space-2); }
+    }
+
+    @media (max-width: 640px) {
+      .spine-node { flex-direction: column; align-items: flex-start; gap: var(--space-2); padding-left: 24px; }
+      .spine-track::before { left: 14px; }
+      .chapter-head { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+      .chapter-number { font-size: var(--text-2xl); }
+      .hero-stats { flex-direction: column; gap: var(--space-4); border: none; padding-top: 0; }
+      .stat { min-width: auto; width: 100%; }
+    }
+
+    /* ============ ANIMATIONS ============ */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chapter-card { animation: fadeInUp var(--transition-slow) both; }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* Print */
+    @media print {
+      header, .quick-reference, .search-bar, .faq-toggle { display: none; }
+      .chapter-card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+      body { background: white; color: black; }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header>
+    <nav class="topbar">
+      <div class="brand">
+        <div class="brand-mark">UC</div>
+        <div class="brand-text">UC Partner Onboarding</div>
+      </div>
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search manual...">
+      </div>
+      <nav class="desktop-nav">
+        <ul>
+          <li><a href="#ch-1">Sourcing</a></li>
+          <li><a href="#ch-2">Screening</a></li>
+          <li><a href="#ch-3">Finance</a></li>
+          <li><a href="#ch-4">Training</a></li>
+          <li><a href="#ch-5">Shadowing</a></li>
+          <li><a href="#ch-6">STT & Go-Live</a></li>
+          <li><a href="#ch-7">Commission</a></li>
+          <li><a href="#ch-8">Quality</a></li>
+          <li><a href="#ch-9">BDA Training</a></li>
+        </ul>
+      </nav>
+    </nav>
+  </header>
+
+  <div class="container layout-grid">
+    <!-- Sidebar: Quick Reference -->
+    <aside class="quick-reference">
+      <div class="quick-card">
+        <h4>Terms</h4>
+        <div class="quick-term">
+          <span class="quick-term-name">PID</span>
+          <span class="quick-term-desc">Provider ID — auto-generated unique key</span>
+        </div>
+        <div class="quick-term">
+          <span class="quick-term-name">PR</span>
+          <span class="quick-term-desc">₹1,500 partner registration fee</span>
+        </div>
+        <div class="quick-term">
+          <span class="quick-term-name">GR</span>
+          <span class="quick-term-desc">Gross Request — delivery target ≥85%</span>
+        </div>
+        <div class="quick-term">
+          <span class="quick-term-name">POW</span>
+          <span class="quick-term-desc">Proof of Work — before/after photos</span>
+        </div>
+        <div class="quick-term">
+          <span class="quick-term-name">STT</span>
+          <span class="quick-term-desc">Skill/Technical Test — same-day result</span>
+        </div>
+        <div class="quick-term">
+          <span class="quick-term-name">RT</span>
+          <span class="quick-term-desc">Re-Training — auto-batched correction</span>
+        </div>
+        <div class="quick-term">
+          <span class="quick-term-name">EMI</span>
+          <span class="quick-term-desc">₹72–73 per job kit deduction</span>
+        </div>
+        <div class="quick-term">
+          <span class="quick-term-name">EasyOrder</span>
+          <span class="quick-term-desc">11% wallet for chemical re-order</span>
+        </div>
+        <div class="quick-term">
+          <span class="quick-term-name">UCM</span>
+          <span class="quick-term-desc">Urban Company Master — referral tier</span>
+        </div>
+        <div class="quick-term">
+          <span class="quick-term-name">PSP</span>
+          <span class="quick-term-desc">Partner Service Provider rank — Bronze to Diamond</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-eyebrow">Operations Manual</div>
+          <h1>Partner Onboarding Lifecycle</h1>
+          <p class="hero-lede">Every partner on Urban Company passes through 11 mandatory gates — from lead sourcing to go-live. This manual defines each gate, its threshold, and who owns it.</p>
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="stat-value">9</div>
+              <div class="stat-label">Sourcing Channels</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">₹1,500</div>
+              <div class="stat-label">PR Deposit</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">4 days</div>
+              <div class="stat-label">Offline Training</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">85%</div>
+              <div class="stat-label">GR Delivery Floor</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Process Spine -->
+      <section class="spine-section">
+        <h2>Lead Lifecycle States</h2>
+        <div class="spine-track">
+          <div class="spine-node">
+            <div class="spine-dot"></div>
+            <div class="spine-content">
+              <span class="spine-label">1 · Lead Created</span>
+              <span class="spine-title">Lead enters system via any of 9 sourcing channels</span>
+            </div>
+            <div class="spine-arrow"></div>
+          </div>
+          <div class="spine-node active">
+            <div class="spine-dot"></div>
+            <div class="spine-content">
+              <span class="spine-label">2 · Scheduled</span>
+              <span class="spine-title">Screening slot booked; partner prepares documents</span>
+            </div>
+            <div class="spine-arrow"></div>
+          </div>
+          <div class="spine-node">
+            <div class="spine-dot"></div>
+            <div class="spine-content">
+              <span class="spine-label">3 · Screening Qualified</span>
+              <span class="spine-title">Aadhaar + PAN verified; category corrected to PCS/I3</span>
+            </div>
+            <div class="spine-arrow"></div>
+          </div>
+          <div class="spine-node">
+            <div class="spine-dot"></div>
+            <div class="spine-content">
+              <span class="spine-label">4 · PR Done</span>
+              <span class="spine-title">₹1,500 partner registration fee paid</span>
+            </div>
+            <div class="spine-arrow"></div>
+          </div>
+          <div class="spine-node">
+            <div class="spine-dot"></div>
+            <div class="spine-content">
+              <span class="spine-label">5 · Profile Complete</span>
+              <span class="spine-title">Address verified within operating city; KYC complete</span>
+            </div>
+            <div class="spine-arrow"></div>
+          </div>
+          <div class="spine-node">
+            <div class="spine-dot"></div>
+            <div class="spine-content">
+              <span class="spine-label">6 · In Training</span>
+              <span class="spine-title">4-day offline / 3-day online batch; modules + videos</span>
+            </div>
+            <div class="spine-arrow"></div>
+          </div>
+          <div class="spine-node">
+            <div class="spine-dot"></div>
+            <div class="spine-content">
+              <span class="spine-label">7 · Training Passed</span>
+              <span class="spine-title">NACH + 8 training center videos completed; mentor assigned</span>
+            </div>
+            <div class="spine-arrow"></div>
+          </div>
+          <div class="spine-node">
+            <div class="spine-dot"></div>
+            <div class="spine-content">
+              <span class="spine-label">8 · Shadowing</span>
+              <span class="spine-title">5 shadow jobs with hub mentor; readiness for STT</span>
+            </div>
+            <div class="spine-arrow"></div>
+          </div>
+          <div class="spine-node">
+            <div class="spine-dot"></div>
+            <div class="spine-content">
+              <span class="spine-label">9 · STT</span>
+              <span class="spine-title">Skill/Technical Test — same-day result</span>
+            </div>
+            <div class="spine-arrow"></div>
+          </div>
+          <div class="spine-node">
+            <div class="spine-dot"></div>
+            <div class="spine-content">
+              <span class="spine-label">10 · Go-Live</span>
+              <span class="spine-title">Final down payment → kit order → 5 days → ID Live</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapters -->
+      <article class="chapter reveal" id="ch-1">
+        <div class="chapter-card">
+          <div class="chapter-head">
+            <div class="chapter-number">01</div>
+            <div class="chapter-title">
+              <h2>Chapter 1 — Sourcing Channels</h2>
+              <p class="chapter-purpose">Nine distinct lead sources feed into the partner acquisition pipeline.</p>
+            </div>
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-head">
+              <div class="gate-icon">→</div>
+              <div class="gate-body">
+                <h3>All leads enter here</h3>
+                <p>No lead advances without a Provider ID (PID) and source tag. Every acquisition begins at the "Lead Created" state of the lifecycle spine.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="channel-grid">
+            <div class="channel-card">
+              <span class="channel-chip">Channel 1</span>
+              <h4>LMS Reference</h4>
+              <p>BDS collects 3 referrals per onboarded partner via the Learning Management System.</p>
+            </div>
+            <div class="channel-card">
+              <span class="channel-chip">Channel 2</span>
+              <h4>UCM Referral</h4>
+              <p>Urban Company Master referrals bring partners through established mentor relationships.</p>
+            </div>
+            <div class="channel-card">
+              <span class="channel-chip">Channel 3</span>
+              <h4>Cross-Category</h4>
+              <p>Partner exchanges across cleaning categories (e.g., bathroom → professional cleaning).</p>
+            </div>
+            <div class="channel-card">
+              <span class="channel-chip">Channel 4</span>
+              <h4>Reactivation</h4>
+              <p>Re-engaging 2–3 year inactive partners who left the platform.</p>
+            </div>
+            <div class="channel-card">
+              <span class="channel-chip">Channel 5</span>
+              <h4>Organic</h4>
+              <p>Walk-in partners who sign up without a referral source.</p>
+            </div>
+            <div class="channel-card">
+              <span class="channel-chip">Channel 6</span>
+              <h4>Third-Party</h4>
+              <p>Leads from external portals: LinkedIn, Naukri.com, WorkIndia, OLX.</p>
+            </div>
+            <div class="channel-card">
+              <span class="channel-chip">Channel 7</span>
+              <h4>Screening Fail (Cooling)</h4>
+              <p>Partners who failed screening, re-approachable after 1-month cooling period.</p>
+            </div>
+            <div class="channel-card">
+              <span class="channel-chip">Channel 8</span>
+              <h4>Friends &amp; Family</h4>
+              <p>Referrals from an existing partner's personal network.</p>
+            </div>
+            <div class="channel-card">
+              <span class="channel-chip">Channel 9</span>
+              <h4>On-Ground</h4>
+              <p>Street sourcing and field-led partner acquisition.</p>
+            </div>
+          </div>
+
+          <div class="thresholds-table">
+            <table>
+              <thead>
+                <tr>
+                  <th class="col-mono">Channel</th>
+                  <th>Owner</th>
+                  <th>Target / Month</th>
+                  <th>Cooling Period</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="col-mono">LMS Reference</td><td>BDS</td><td>3 referrals / partner</td><td>—</td></tr>
+                <tr><td class="col-mono">UCM Referral</td><td>UCM</td><td>—</td><td>—</td></tr>
+                <tr><td class="col-mono">Cross-Category</td><td>BDS</td><td>—</td><td>—</td></tr>
+                <tr><td class="col-mono">Reactivation</td><td>BDS</td><td>—</td><td>—</td></tr>
+                <tr><td class="col-mono">Organic</td><td>—</td><td>—</td><td>—</td></tr>
+                <tr><td class="col-mono">Third-Party</td><td>Central</td><td>—</td><td>—</td></tr>
+                <tr><td class="col-mono">Screening Fail</td><td>BDS</td><td>—</td><td>1 month</td></tr>
+                <tr><td class="col-mono">Friends &amp; Family</td><td>BDS</td><td>—</td><td>—</td></tr>
+                <tr><td class="col-mono">On-Ground</td><td>BDS</td><td>—</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <article class="chapter reveal" id="ch-2">
+        <div class="chapter-card">
+          <div class="chapter-head">
+            <div class="chapter-number">02</div>
+            <div class="chapter-title">
+              <h2>Chapter 2 — Screening &amp; Documentation</h2>
+              <p class="chapter-purpose">Document verification, screening mode selection, and qualification gates.</p>
+            </div>
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-head">
+              <div class="gate-icon">📋</div>
+              <div class="gate-body">
+                <h3>Screening Qualified = Go</h3>
+                <p>PID generated + PR ₹1,500 paid + Aadhaar/PAN verified + Category corrected (Tier-2 → PCS/I3). Without screening qualification, no training slot can be booked.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chapter-section">
+            <h3>Document Checklist</h3>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="detail-label">Digital Aadhaar</span>
+                <span class="detail-value">Required</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">PAN Card</span>
+                <span class="detail-value">Name + DOB match Aadhaar</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Current Address</span>
+                <span class="detail-value">Within operating city</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">OTP Mobile</span>
+                <span class="detail-value">Active &amp; linked</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Provider ID</span>
+                <span class="detail-value">Auto-generated</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chapter-section">
+            <h3>Screening Modes</h3>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="detail-label">Online Office</span>
+                <span class="detail-value">Via UC portal, remote verification</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Online Outside</span>
+                <span class="detail-value">Remote, outside office hours</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Offline F2F</span>
+                <span class="detail-value">Face-to-face at city office</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <div class="faq-question">What happens if address and city don't match? <div class="faq-toggle">+</div></div>
+              <div class="faq-answer">Current address must reside within the operating city. Video verification requires the partner to be at that address. Mismatch blocks screening qualification.</div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question">Can PAN and Aadhaar names differ? <div class="faq-toggle">+</div></div>
+              <div class="faq-answer">No. Name and date of birth must match exactly on both documents, or verification fails.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="chapter reveal" id="ch-3">
+        <div class="chapter-card">
+          <div class="chapter-head">
+            <div class="chapter-number">03</div>
+            <div class="chapter-title">
+              <h2>Chapter 3 — Finance</h2>
+              <p class="chapter-purpose">PR down payment, kit financing, EMI structure, and EasyOrder wallet mechanics.</p>
+            </div>
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-head">
+              <div class="gate-icon">💰</div>
+              <div class="gate-body">
+                <h3>Kit ships only after down payment clears</h3>
+                <p>EMI deducts ₹72–73 per job from earnings. Partner takes home ~65% gross during repayment. Financing is over 3 months.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chapter-section">
+            <h3>Down Payment by Tier</h3>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="detail-label">UCM Partner</span>
+                <span class="detail-value">₹3,500</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Non-UCM Partner</span>
+                <span class="detail-value">₹7,500</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Kit Cost</span>
+                <span class="detail-value">₹14,000–₹15,000</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Loan Tenure</span>
+                <span class="detail-value">3 months</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">EMI per Job</span>
+                <span class="detail-value">₹72–₹73</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Est. Monthly EMI</span>
+                <span class="detail-value">₹4,000–₹5,000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chapter-section">
+            <h3>Commission Slabs</h3>
+            <div class="thresholds-table">
+              <table>
+                <thead>
+                  <tr><th class="col-mono">Booking Value</th><th>Commission</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="col-mono">₹0 – ₹750</td><td>16%</td></tr>
+                  <tr><td class="col-mono">₹751 – ₹1,000</td><td>21%</td></tr>
+                  <tr><td class="col-mono">₹1,001 – ₹1,500</td><td>24%</td></tr>
+                  <tr><td class="col-mono">> ₹1,500</td><td>25%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="chapter-section">
+            <h3>Surge Charges</h3>
+            <p>Winter 8:00–9:00 AM peak slots carry surge charges, split 50/50 between the platform and the partner.</p>
+          </div>
+
+          <div class="chapter-section">
+            <h3>EasyOrder Wallet</h3>
+            <p>11% of each job's earnings is directed into the partner's EasyOrder wallet. When chemical inventory drops to a 3–5 day supply, the system auto-orders a 30-day replenishment — preventing large upfront chemical expenses.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="chapter reveal" id="ch-4">
+        <div class="chapter-card">
+          <div class="chapter-head">
+            <div class="chapter-number">04</div>
+            <div class="chapter-title">
+              <h2>Chapter 4 — Training</h2>
+              <p class="chapter-purpose">4-day offline / 3-day online batches, modules, NACH mandate, and go-live prerequisites.</p>
+            </div>
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-head">
+              <div class="gate-icon">🎓</div>
+              <div class="gate-body">
+                <h3>Training Pass = Gateway</h3>
+                <p>All modules passed + 8 Training Center videos completed + NACH submitted. Only then is a mentor assigned and shadowing unlocked.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chapter-section">
+            <h3>Batch Durations</h3>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="detail-label">Offline (City)</span>
+                <span class="detail-value">4 days</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Online</span>
+                <span class="detail-value">3 days</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Attire</span>
+                <span class="detail-value">White shirt + black trousers</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">EOD Deadline</span>
+                <span class="detail-value">5:00 PM on last day</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chapter-section">
+            <h3>Training Modules (8)</h3>
+            <div class="thresholds-table">
+              <table>
+                <thead><tr><th class="col-mono">Module</th><th>Pass Criteria</th><th>Owner</th></tr></thead>
+                <tbody>
+                  <tr><td class="col-mono">Chemical Usage</td><td>Correct quantity within SOP</td><td>Trainer</td></tr>
+                  <tr><td class="col-mono">Stain ID</td><td>Correct chemical + method</td><td>Trainer</td></tr>
+                  <tr><td class="col-mono">Customer Comm</td><td>Proper greeting + permission</td><td>Trainer</td></tr>
+                  <tr><td class="col-mono">POW Photos</td><td>Before + After per fixture</td><td>Trainer</td></tr>
+                  <tr><td class="col-mono">NACH Form</td><td>9 signatures, 3 columns</td><td>Partner</td></tr>
+                  <tr><td class="col-mono">Video Q&amp;A</td><td>8 modules, all passed</td><td>Trainer</td></tr>
+                  <tr><td class="col-mono">Kit Handling</td><td>Proper storage + usage</td><td>Trainer</td></tr>
+                  <tr><td class="col-mono">Safety</td><td>Chemical safety + PPE</td><td>Trainer</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="chapter-section">
+            <h3>NACH Mandate Form</h3>
+            <p>The NACH loan mandate requires <strong>9 signatures across 3 columns</strong> and must be completed <em>before</em> batch commencement. Loan forms processed before batch start prevent post-training financial delays.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="chapter reveal" id="ch-5">
+        <div class="chapter-card">
+          <div class="chapter-head">
+            <div class="chapter-number">05</div>
+            <div class="chapter-title">
+              <h2>Chapter 5 — Shadowing &amp; Mentorship</h2>
+              <p class="chapter-purpose">5 shadow jobs, mentor assignment rules, incentives, and STT alignment.</p>
+            </div>
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-head">
+              <div class="gate-icon">🤝</div>
+              <div class="gate-body">
+                <h3>Mentor assigned only after Training Pass</h3>
+                <p>Mentor and mentee must share the same hub. 5 shadow jobs precede the STT evaluation. Mentor incentive: ₹5,000 total per mentee lifecycle.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chapter-section">
+            <h3>Shadow Job Tracker</h3>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="detail-label">Jobs Required</span>
+                <span class="detail-value">5 shadow jobs</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Pass Threshold</span>
+                <span class="detail-value">3 of 5 must pass STT criteria</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Hub Rule</span>
+                <span class="detail-value">Mentor &amp; mentee same hub</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Mentor Incentive</span>
+                <span class="detail-value">₹5,000 (₹2,000 live + ₹3,000 at 10×5★)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chapter-section">
+            <h3>Mentor Incentive Breakdown</h3>
+            <ul style="list-style: disc; padding-left: var(--space-6); color: var(--ink-muted);">
+              <li><strong>₹2,000</strong> — paid when the mentee goes live</li>
+              <li><strong>₹3,000</strong> — paid when the mentee achieves 10 five-star ratings</li>
+              <li><strong>Total: ₹5,000</strong> per complete mentee lifecycle</li>
+            </ul>
+            <p style="margin-top: var(--space-2); font-size: var(--text-sm); color: var(--ink-muted);">The partner earns during shadowing; payments flow through the mentor's account.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="chapter reveal" id="ch-6">
+        <div class="chapter-card">
+          <div class="chapter-head">
+            <div class="chapter-number">06</div>
+            <div class="chapter-title">
+              <h2>Chapter 6 — STT Evaluation &amp; Go-Live</h2>
+              <p class="chapter-purpose">Skill/Technical Test rubric, same-day results, final down payment, kit arrival, and ID go-live.</p>
+            </div>
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-head">
+              <div class="gate-icon">✅</div>
+              <div class="gate-body">
+                <h3>STT Pass = Go-Live Ready</h3>
+                <p>3 of 5 shadow jobs passed + STT questions cleared. Then final down payment → kit order → 5 days → ID Live.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chapter-section">
+            <h3>STT Questions (5 total — 3 must pass)</h3>
+            <ul style="list-style: disc; padding-left: var(--space-6); color: var(--ink-muted); line-height: 1.8;">
+              <li><strong>Chemical usage:</strong> How much chemical will you use? (Correct SOP: 25ml for standard bathroom cleaning)</li>
+              <li><strong>Good practices:</strong> Name 10 good practices you follow during a bath cleaning job.</li>
+              <li><strong>Customer permission:</strong> How do you take customer permission before starting? (OTP, digital basis, proof of work)</li>
+              <li><strong>Stain identification:</strong> Customer has a stain on the shower mat — what do you check first?</li>
+              <li><strong>Pet handling:</strong> Customer says they have a dog — what do you do? (Permission required; if none, job postponed or noted)</li>
+            </ul>
+          </div>
+
+          <div class="chapter-section">
+            <h3>Final Down Payment</h3>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="detail-label">UCM Partner</span>
+                <span class="detail-value">₹3,500</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Non-UCM Partner</span>
+                <span class="detail-value">₹7,500</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Kit Delivery</span>
+                <span class="detail-value">5 days after down payment</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">STT Result</span>
+                <span class="detail-value">Same day</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="chapter reveal" id="ch-7">
+        <div class="chapter-card">
+          <div class="chapter-head">
+            <div class="chapter-number">07</div>
+            <div class="chapter-title">
+              <h2>Chapter 7 — Commission Structure</h2>
+              <p class="chapter-purpose">Per-job commission tiers, earnings projections, surge splits, and wallet breakdown.</p>
+            </div>
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-head">
+              <div class="gate-icon">📊</div>
+              <div class="gate-body">
+                <h3>Commission is per-job, tiered by booking value</h3>
+                <p>Surge applies to peak slots. 11% → EasyOrder wallet. Partner nets ~65% during EMI phase. Earnings scale from ₹5,000–₹10,000/month (10–20 jobs) to ₹30,000+ (60+ jobs).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chapter-section">
+            <h3>Commission Slabs</h3>
+            <div class="thresholds-table">
+              <table>
+                <thead><tr><th class="col-mono">Booking Value</th><th>Commission</th></tr></thead>
+                <tbody>
+                  <tr><td class="col-mono">₹0 – ₹750</td><td>16%</td></tr>
+                  <tr><td class="col-mono">₹751 – ₹1,000</td><td>21%</td></tr>
+                  <tr><td class="col-mono">₹1,001 – ₹1,500</td><td>24%</td></tr>
+                  <tr><td class="col-mono">> ₹1,500</td><td>25%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="chapter-section">
+            <h3>Monthly Earnings Projection</h3>
+            <div class="thresholds-table">
+              <table>
+                <thead><tr><th class="col-mono">Jobs / Month</th><th>Earnings Range</th></tr></thead>
+                <tbody>
+                  <tr><td class="col-mono">10–20</td><td>₹5,000–₹10,000</td></tr>
+                  <tr><td class="col-mono">30–40</td><td>₹15,000–₹20,000</td></tr>
+                  <tr><td class="col-mono">50–60</td><td>₹25,000–₹30,000</td></tr>
+                  <tr><td class="col-mono">60+</td><td>₹30,000+</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="chapter-section">
+            <h3>Wallet Breakdown</h3>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="detail-label">Commission Wallet</span>
+                <span class="detail-value">Tiered 16–25%</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">EasyOrder Wallet</span>
+                <span class="detail-value">11% of each job</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Take-Home (EMI phase)</span>
+                <span class="detail-value">~65% of gross</span>
+              </div>
+            </div>
+            <p style="margin-top: var(--space-3); font-size: var(--text-sm); color: var(--ink-muted);">Example: ₹1,000 booking → ₹210 commission (21%) → ₹110 → EasyOrder wallet → Partner receives ~₹640 net.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="chapter reveal" id="ch-8">
+        <div class="chapter-card">
+          <div class="chapter-head">
+            <div class="chapter-number">08</div>
+            <div class="chapter-title">
+              <h2>Chapter 8 — Quality &amp; PSP Metrics</h2>
+              <p class="chapter-purpose">85% GR delivery floor, strike system, block limits, POW mandate, and PSP ranking.</p>
+            </div>
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-head">
+              <div class="gate-icon">🛡️</div>
+              <div class="gate-body">
+                <h3>85% GR delivery floor</h3>
+                <p>Strike → RT → Archive. POW (before/after photos) mandatory per fixture — prevents false refunds. Every partner is measured on Rating, Cancellation, SOP Compliance, and Calendar Availability.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chapter-section">
+            <h3>Core Metrics</h3>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="detail-label">GR Delivery Floor</span>
+                <span class="detail-value">≥ 85%</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Rating (Bronze)</span>
+                <span class="detail-value">≥ 4.6</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Cancellation Rate</span>
+                <span class="detail-value">Must maintain calendar</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">SOP Compliance</span>
+                <span class="detail-value">POW per fixture</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Block Limit</span>
+                <span class="detail-value">No double-digit per city</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chapter-section">
+            <h3>Strike Progression</h3>
+            <div class="thresholds-table">
+              <table>
+                <thead><tr><th class="col-mono">Stage</th><th>Action</th></tr></thead>
+                <tbody>
+                  <tr><td class="col-mono">Strike 1</td><td>Counseling + SOP re-training</td></tr>
+                  <tr><td class="col-mono">Strike 2</td><td>Repeat counseling + calendar review</td></tr>
+                  <tr><td class="col-mono">Strike 3</td><td>Mandatory RT (Re-Training) batch</td></tr>
+                  <tr><td class="col-mono">Archive</td><td>Permanent account blocking</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="chapter-section">
+            <h3>POW (Proof of Work) Mandate</h3>
+            <p>Before and after photos required for each fixture:</p>
+            <ul style="list-style: disc; padding-left: var(--space-6); color: var(--ink-muted);">
+              <li><strong>WC (Toilet)</strong> — before and after</li>
+              <li><strong>Basin (Sink)</strong> — before and after</li>
+              <li><strong>Shower</strong> — before and after</li>
+            </ul>
+            <p style="margin-top: var(--space-2); font-size: var(--text-sm); color: var(--ink-muted);">POW protects the platform from false customer compensation claims. Images uploaded via partner app immediately after job close.</p>
+          </div>
+
+          <div class="chapter-section">
+            <h3>PSP Ranking</h3>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="detail-label">Bronze</span>
+                <span class="detail-value">≥ 4.6 rating</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Silver</span>
+                <span class="detail-value">≥ 4.8 rating</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Gold</span>
+                <span class="detail-value">≥ 4.9 rating</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Diamond</span>
+                <span class="detail-value">≥ 5.0 + low cancellation</span>
+              </div>
+            </div>
+            <p style="margin-top: var(--space-3); font-size: var(--text-sm); color: var(--ink-muted);">Rankings determine kit financing tier, mentor eligibility, and priority scheduling.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Chapter 9: BDA Training Notes -->
+      <article class="chapter" id="ch-9">
+        <div class="chapter-header">
+          <div class="chapter-badge">Day 1-5 Training</div>
+          <h2 class="chapter-title">BDA Training Notes</h2>
+          <p class="chapter-subtitle">7-Day comprehensive training program covering cleaning services, onboarding, SOPs, PSP metrics, and partner management.</p>
+        </div>
+
+        <div class="chapter-section">
+          <h3>Training Overview</h3>
+          <p>This 7-day program covers the complete partner work structure and practical skills needed for daily operations at work locations.</p>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-label">Program Duration</span>
+              <span class="detail-value">7 Days</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Target Audience</span>
+              <span class="detail-value">Business Development Associates</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Focus Area</span>
+              <span class="detail-value">Partner Operations &amp; Service Delivery</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter-section">
+          <h3>Day 1: Cleaning Services &amp; Partner Profile</h3>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-label">Cleaning Services</span>
+              <span class="detail-value">Bathroom, Kitchen, Sofa, Carpet</span>
+            </div>
+          </div>
+          <p style="margin-top: var(--space-2); color: var(--ink-muted);"><strong>Professional Cleaning Services Partner Profile:</strong> Overview of partner profile including Pro ID, basic features, current status, and working details. Also covers partner wallet management — partners need at least 120 credits in the UC Partners app (each credit = ₹10).</p>
+          <p style="margin-top: var(--space-2); color: var(--ink-muted);"><strong>Partner Dashboard:</strong> View partner details, payment release schedule (3 times/week), and hub information. Partners hubs cover ~15km radius. COD and App Payment options available in Customer app.</p>
+          <div class="gate-card" style="margin-top: var(--space-3);">
+            <div class="gate-head">
+              <div class="gate-icon">📅</div>
+              <div class="gate-body">
+                <h3>Working Schedule Requirements</h3>
+                <ul style="list-style: disc; padding-left: var(--space-6); margin: 0; color: var(--ink-muted);">
+                  <li>Saturday and Sunday <strong>mandatory</strong> work</li>
+                  <li>Minimum 10 hours, Healthy 12 hours per day</li>
+                  <li>Active partners must book calendar weekly</li>
+                  <li>Maximum 4 cancellations acceptable per cycle</li>
+                  <li>Cycle duration: 28 days</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <p style="margin-top: var(--space-3); color: var(--ink-muted);"><strong>Onboarding Criteria:</strong></p>
+          <ul style="list-style: disc; padding-left: var(--space-6); color: var(--ink-muted);">
+            <li>Partners must purchase cleaning kit worth ₹15,000</li>
+            <li>Recharge wallet with minimum 120 credits (compulsory)</li>
+            <li>Maximum 2 weekends leave allowed in a cycle</li>
+            <li>Ratings must be above 4.6</li>
+          </ul>
+        </div>
+
+        <div class="chapter-section">
+          <h3>BDA Responsibilities</h3>
+          <div class="gate-card">
+            <div class="gate-head">
+              <div class="gate-icon">✅</div>
+              <div class="gate-body">
+                <h3>Core Responsibilities</h3>
+                <ul style="list-style: disc; padding-left: var(--space-6); margin: 0; color: var(--ink-muted);">
+                  <li>Understand partner onboarding and partner management</li>
+                  <li>View and update Google Sheets regularly</li>
+                  <li>Ensure no excuses in library records</li>
+                  <li>Maintain >85% Delivery of service requests</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <p style="margin-top: var(--space-2); color: var(--ink-muted);"><strong>Short Forms &amp; Full Forms:</strong></p>
+          <table class="simple-table">
+            <thead>
+              <tr>
+                <th>Abbreviation</th>
+                <th>Full Form</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SD</strong></td>
+                <td>Service Delivered</td>
+              </tr>
+              <tr>
+                <td><strong>RL</strong></td>
+                <td>Service Lost</td>
+              </tr>
+              <tr>
+                <td><strong>GR</strong></td>
+                <td>Gross Request</td>
+              </tr>
+              <tr>
+                <td><strong>NS</strong></td>
+                <td>No Show</td>
+              </tr>
+              <tr>
+                <td><strong>FAB</strong></td>
+                <td>Sheets Maintaining and Viewing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chapter-section">
+          <h3>Day 2: Onboarding &amp; Lead Journey</h3>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-label">Onboarding Stages</span>
+              <span class="detail-value">6 Stages</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Lead Sources</span>
+              <span class="detail-value">6 Sources</span>
+            </div>
+          </div>
+          <p style="margin-top: var(--space-2); color: var(--ink-muted);"><strong>Key Concepts:</strong> Six onboarding stages, UC Master (UMC) lead states order, kit journey, city practice, OB funnel, screening test, loan tenure (3 months).</p>
+          <p style="margin-top: var(--space-2); color: var(--ink-muted);"><strong>Lead Journey States:</strong> New (sign-up on UC Partner app) → Scheduling Triggered (training schedule for sheets) → Data Understanding Sheets.</p>
+          <h4 style="margin-top: var(--space-3); color: var(--uc-red-dark);">UC Partner Sheets Overview</h4>
+          <div class="gate-card">
+            <div class="gate-head">
+              <div class="gate-icon">📋</div>
+              <div class="gate-body">
+                <h3>Pro Approval Base Sheet</h3>
+                <p style="margin: var(--space-2) 0 0 0; color: var(--ink-muted);">Contains Partner Details, Current Status, Training to Complete, Approval Status (Training Attendance, Job Shadowing Attendance marking).</p>
+              </div>
+            </div>
+          </div>
+          <table class="simple-table">
+            <thead>
+              <tr>
+                <th>Sheet Name</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Raw1</strong></td>
+                <td>Current tier, Rating, Cycle WCM, Current Month &amp; Cycle earning, Last cycle earning, Util, Performance</td>
+              </tr>
+              <tr>
+                <td><strong>imp</strong></td>
+                <td>Partner level data, Partner level summary, Dashboard PR Summary, Approval Pro base, Screening sheet</td>
+              </tr>
+              <tr>
+                <td><strong>OB</strong></td>
+                <td>Onboarding - OB ko RL ke according karna hai</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chapter-section">
+          <h3>Minimum Earning Guarantee &amp; Requirements</h3>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-label">Minimum Rating</span>
+              <span class="detail-value">≥ 4.6</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Max Cancellations</span>
+              <span class="detail-value">&lt; 5</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Weekly Hours</span>
+              <span class="detail-value">70 hours</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Weekend Days</span>
+              <span class="detail-value">Saturday &amp; Sunday mandatory</span>
+            </div>
+          </div>
+          <p style="margin-top: var(--space-2); color: var(--ink-muted);"><strong>Calendar Rules:</strong> Partners can take 6 days leave in 22 days. UC commission is 22% + 5% GST + 4% product cost + 2% travel cost = 33% total deduction.</p>
+        </div>
+
+        <div class="chapter-section">
+          <h3>Day 4: SOP &amp; Shadowing</h3>
+          <div class="gate-card">
+            <div class="gate-head">
+              <div class="gate-icon">📋</div>
+              <div class="gate-body">
+                <h3>SOP Checklist</h3>
+                <ul style="list-style: disc; padding-left: var(--space-6); margin: 0; color: var(--ink-muted);">
+                  <li><strong>Inspection and set-up</strong> — Prepare cleaning materials and equipment</li>
+                  <li><strong>Pre Cleaning action</strong> — Remove dust and debris</li>
+                  <li><strong>Dry Dusting</strong> — Dry dusting of all surfaces</li>
+                  <li><strong>Wet wiping</strong> — Wet wiping with disinfectant</li>
+                  <li><strong>WC (Toilet)</strong> — Thorough cleaning and sanitization</li>
+                  <li><strong>Lower bathroom</strong> — Floor, walls, fixtures</li>
+                  <li><strong>Fitting</strong> — Mirrors, taps, shelves</li>
+                  <li><strong>Job Closure</strong> — Final inspection and partner handover</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter-section">
+          <h3>Day 5: PSP Metrics &amp; Churn Control</h3>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-label">PSP Stages</span>
+              <span class="detail-value">5 PSP Levels</span>
+            </div>
+          </div>
+          <p style="margin-top: var(--space-2); color: var(--ink-muted);"><strong>Learn:</strong> 5 PSP levels, understand Strike and PIP, calendar marking, form usage, partner connect calls, Easy Order queries, cancellation reversal process.</p>
+          <p style="margin-top: var(--space-2); color: var(--ink-muted);"><strong>Cancellation Reversal:</strong> First challenge PAF by Partner. If PAF not challenged, cancellation is reversed.</p>
+          <table class="simple-table">
+            <thead>
+              <tr>
+                <th>Sheet</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Partner Level Data</strong></td>
+                <td>1,562,100 / 82,233 entries</td>
+              </tr>
+              <tr>
+                <td><strong>Partner Level Summary D+1 CM</strong></td>
+                <td>Tomorrow Marking, Temp Block status</td>
+              </tr>
+              <tr>
+                <td><strong>APC Call</strong></td>
+                <td>Unlock calendar, update old comments</td>
+              </tr>
+              <tr>
+                <td><strong>Dashboard Requat Monet</strong></td>
+                <td>View payment related to Job, check promise date, followup</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chapter-section">
+          <h3>Partner Requirements &amp; Documentation</h3>
+          <div class="gate-card">
+            <div class="gate-head">
+              <div class="gate-icon">📄</div>
+              <div class="gate-body">
+                <h3>Partner Profile Criteria</h3>
+                <ul style="list-style: disc; padding-left: var(--space-6); margin: 0; color: var(--ink-muted);">
+                  <li><strong>Age:</strong> 20 to 40 years</li>
+                  <li><strong>Education:</strong> Maximum qualification 12th pass</li>
+                  <li><strong>Skills:</strong> Should know cleaning work, read and write</li>
+                  <li><strong>Documentation:</strong> DOB and name should match in Aadhar and PAN</li>
+                  <li><strong>Background Check:</strong> BGV (Background Verification)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <p style="margin-top: var(--space-2); color: var(--ink-muted);"><strong>BGV &amp; Certification Charges:</strong> ₹700 (includes address verification and NSDC certification).</p>
+          <p style="margin-top: var(--space-2); color: var(--ink-muted);"><strong>Important:</strong> Ensure no wrong commitments are made to partners.</li></p>
+        </div>
+
+        <div class="chapter-section">
+          <h3>Pitching &amp; Company Information</h3>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-label">Bathroom Jobs</span>
+              <span class="detail-value">3 jobs per pitch</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Service Area</span>
+              <span class="detail-value">5 km radius</span>
+            </div>
+          </div>
+          <p style="margin-top: var(--space-2); color: var(--ink-muted);"><strong>Commission Structure:</strong> Urban Company charges 22-25% commission on online mobile jobs. Jobs arrive online through the app.</p>
+          <div class="gate-card">
+            <div class="gate-head">
+              <div class="gate-icon">💡</div>
+              <div class="gate-body">
+                <h3>Partner Pitch Points</h3>
+                <ul style="list-style: disc; padding-left: var(--space-6); margin: 0; color: var(--ink-muted);">
+                  <li>Minimum 2 orders to deliver</li>
+                  <li>Minimum earning guaranteed ₹28,000</li>
+                  <li>12 hours job shift</li>
+                  <li><strong>Objection Handling:</strong> Partners should take patience and listen — many partners have similar questions</li>
+                  <li><strong>Partner Coast:</strong> BGV cost borne by partner</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter-section">
+          <h3>LMS Category &amp; Search</h3>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-label">LMS Categories</span>
+              <span class="detail-value">SKBC (Sofa, Kitchen, Bathroom, Carpet)</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Search Categories</span>
+              <span class="detail-value">Bathroom, Professional, Sofa, Housekeeping</span>
+            </div>
+          </div>
+          <p style="margin-top: var(--space-2); color: var(--ink-muted);"><strong>Filter 2 for Data:</strong> Use specific filters to find relevant data quickly in sheets and partner database.</p>
+        </div>
+
+        <div class="chapter-section">
+          <h3>Quick Reference: Key Numbers</h3>
+          <table class="simple-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Training Days</td>
+                <td>7 Days</td>
+              </tr>
+              <tr>
+                <td>Minimum Credits</td>
+                <td>120 (₹1,200 value)</td>
+              </tr>
+              <tr>
+                <td>Kit Cost</td>
+                <td>₹15,000</td>
+              </tr>
+              <tr>
+                <td>Max Cancellations</td>
+                <td>4 per cycle</td>
+              </tr>
+              <tr>
+                <td>Cycle Duration</td>
+                <td>28 days</td>
+              </tr>
+              <tr>
+                <td>Weekly Hours</td>
+                <td>70 hours</td>
+              </tr>
+              <tr>
+                <td>Min Rating</td>
+                <td>4.6</td>
+              </tr>
+              <tr>
+                <td>GR Delivery Floor</td>
+                <td>≥ 85%</td>
+              </tr>
+              <tr>
+                <td>UC Commission</td>
+                <td>22-25%</td>
+              </tr>
+              <tr>
+                <td>Easy Order Wallet</td>
+                <td>₹72-73 per job</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chapter-section">
+          <h3>Training Summary &amp; Next Steps</h3>
+          <div class="gate-card">
+            <div class="gate-head">
+              <div class="gate-icon">🚀</div>
+              <div class="gate-body">
+                <h3>Post-Training Action Items</h3>
+                <ol style="padding-left: var(--space-6); margin: 0; color: var(--ink-muted); line-height: 1.8;">
+                  <li>Complete all training modules and pass assessments</li>
+                  <li>Set up partner wallet with minimum 120 credits</li>
+                  <li>Download and explore UC Partner app</li>
+                  <li>Review partner hub location and service area</li>
+                  <li>Complete job shadowing observation</li>
+                  <li>Start scheduling your first partner bookings</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <p style="margin-top: var(--space-3); color: var(--ink-muted);">Congratulations on completing the BDA Training Program! You are now equipped with the knowledge to onboard partners, manage service delivery, and ensure quality standards.</p>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h5>About</h5>
+            <ul>
+              <li><a href="#">UC Partner Onboarding Manual</a></li>
+              <li><a href="#">Version 1.0</a></li>
+              <li><a href="#">Last Updated: November 2026</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Quick Links</h5>
+            <ul>
+              <li><a href="#ch-1">Sourcing Channels</a></li>
+              <li><a href="#ch-3">Finance &amp; EMI</a></li>
+              <li><a href="#ch-6">STT &amp; Go-Live</a></li>
+              <li><a href="#ch-9">BDA Training</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Terms</h5>
+            <ul>
+              <li><a href="#">PID — Provider ID</a></li>
+              <li><a href="#">PR — Registration ₹1,500</a></li>
+              <li><a href="#">GR — Delivery ≥85%</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-copy">
+          Confidential — Urban Company Internal Use Only. Built from recorded training sessions (Nov 2026).
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Intersection Observer for reveal animations
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.querySelector('.faq-question').addEventListener('click', () => {
+        item.classList.toggle('open');
+      });
+    });
+
+    // Active chapter highlighting on scroll
+    const chapters = document.querySelectorAll('.chapter');
+    const navLinks = document.querySelectorAll('.desktop-nav a');
+
+    function highlightNav() {
+      let current = '';
+      chapters.forEach(chapter => {
+        const rect = chapter.getBoundingClientRect();
+        if (rect.top <= 150 && rect.bottom >= 150) {
+          current = chapter.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    }
+
+    window.addEventListener('scroll', highlightNav);
+    highlightNav();
+
+    // Smooth scroll for nav links
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
